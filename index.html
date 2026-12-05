@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParaLive — Real-Time Public Transit &amp; Commuter Tracking</title>
+  <meta name="description" content="ParaLive connects everyday commuters, transit drivers, and families with live vehicle locations, instant pickup signaling, and Guardian Trip Sharing.">
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a202c;
+    background-color: #f8fafc;
+    line-height: 1.6;
+  }
+  header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 1.5rem;
+  }
+  .nav-container {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 1.35rem;
+  }
+  nav a {
+    color: #475569;
+    text-decoration: none;
+    margin-left: 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  nav a:hover { color: #16a34a; }
+  .hero {
+    background: linear-gradient(135deg, #064e3b 0%, #15803d 100%);
+    color: #ffffff;
+    padding: 4.5rem 1.5rem;
+    text-align: center;
+  }
+  .hero-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    font-weight: 800;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: #dcfce7;
+    margin-bottom: 2rem;
+  }
+  .cta-btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #15803d;
+    font-weight: 700;
+    padding: 0.9rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  .cta-btn:hover { background-color: #f0fdf4; }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  .card h3 {
+    color: #0f172a;
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+  }
+  .card p {
+    color: #475569;
+    font-size: 0.95rem;
+  }
+  .legal-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 2.5rem;
+    max-width: 820px;
+    margin: 2.5rem auto;
+  }
+  .legal-box h1 {
+    font-size: 1.9rem;
+    color: #0f172a;
+    margin-bottom: 0.4rem;
+  }
+  .legal-meta {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .legal-box h2 {
+    font-size: 1.2rem;
+    color: #15803d;
+    margin-top: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .legal-box p, .legal-box ul {
+    color: #334155;
+    font-size: 0.98rem;
+    margin-bottom: 0.9rem;
+  }
+  .legal-box ul { padding-left: 1.4rem; }
+  .legal-box li { margin-bottom: 0.4rem; }
+  footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+  }
+  footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 0 0.65rem;
+  }
+  footer a:hover { color: #ffffff; }
+  .footer-copy { margin-top: 1rem; font-size: 0.85rem; color: #64748b; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M18 2C10.82 2 5 7.82 5 15C5 24.75 18 34 18 34C18 34 31 24.75 31 15C31 7.82 25.18 2 18 2Z" fill="#16A34A"/>
+  <circle cx="18" cy="14" r="6" fill="#FFFFFF"/>
+  <path d="M26 7.5C27.5 9 28.2 11 28.2 13" stroke="#86EFAC" stroke-width="2" stroke-linecap="round"/>
+  <path d="M29 5C31.2 7.2 32.3 10.2 32.3 13.2" stroke="#86EFAC" stroke-width="2" stroke-linecap="round"/>
+</svg><span>ParaLive</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:support@paraliveapp.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge">Coming Soon to Google Play</div>
+      <h1>Real-Time Public Transit Visibility for Every Commute</h1>
+      <p>Track nearby transit vehicles live on the map, signal drivers with a single tap, and give families peace of mind with automated Guardian Trip Sharing.</p>
+      <a href="mailto:support@paraliveapp.com?subject=ParaLive%20Updates" class="cta-btn">Get Launch Updates</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <div class="card">
+        <h3>Live Transit Radar</h3>
+        <p>Filter by vehicle type and see active transit options approaching your route in real time—eliminating guesswork and long roadside waits.</p>
+      </div>
+      <div class="card">
+        <h3>Three-Tap Ride Lifecycle</h3>
+        <p>Signal approaching drivers with <strong>I&rsquo;m Waiting Here</strong>, board seamlessly with <strong>I&rsquo;m On the Ride</strong>, and wrap up with <strong>I&rsquo;m Done</strong>—automatically updating live seat availability.</p>
+      </div>
+      <div class="card">
+        <h3>Guardian Trip Sharing</h3>
+        <p>Parents and guardians can pair with a secure 6-digit Family Code to receive instant boarding notifications and monitor active school or daily trips until safe arrival.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Driver Route Preview</h3>
+        <p>Drivers can preview active rider pickup pins and nearby vehicle coverage before starting a route, saving fuel and reducing empty miles.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="mailto:support@paraliveapp.com">support@paraliveapp.com</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 ParaLive Technologies LLC. All rights reserved.</p>
+  </footer>
+</body>
+</html>
